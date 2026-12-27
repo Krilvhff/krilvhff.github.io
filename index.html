@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5d9e9">
+<title>K-Generation</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Italianno&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #f3b9d5;
+  --rose: #e99ac3;
+  --green: #b8d99a;
+  --mint: #d5e9c9;
+  --water: #b7dfe8;
+  --cream: #fff8f3;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: var(--cream);
+}
+
+.cover {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+
+  background:
+    radial-gradient(ellipse at 12% 15%, #f9c8df 0%, transparent 40%),
+    radial-gradient(ellipse at 88% 25%, #c5e4c0 0%, transparent 42%),
+    radial-gradient(ellipse at 50% 90%, #b8e0eb 0%, transparent 48%),
+    linear-gradient(135deg, #f7e3ef, #d8edda 48%, #c2e4ed);
+}
+
+/* Water light */
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  z-index: -1;
+  opacity: .38;
+  background:
+    repeating-radial-gradient(
+      ellipse at 45% 45%,
+      transparent 0px,
+      rgba(255,255,255,.5) 2px,
+      transparent 5px,
+      transparent 25px
+    );
+  filter: blur(5px);
+  animation: water 18s ease-in-out infinite alternate;
+}
+
+@keyframes water {
+  from { transform: rotate(-8deg) scale(1); }
+  to { transform: rotate(8deg) scale(1.15); }
+}
+
+/* Soft light */
+.light {
+  position: absolute;
+  width: 70vw;
+  height: 70vw;
+  max-width: 650px;
+  max-height: 650px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.25);
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+/* Main content */
+.main {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  padding: 50px 16px 110px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: #9c9a75;
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-family: 'Bodoni Moda', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(54px, 13vw, 112px);
+  line-height: 1.12;
+  letter-spacing: -3px;
+  color: #fffdfb;
+  white-space: nowrap;
+  text-shadow:
+    0 2px 2px rgba(255,255,255,.9),
+    2px 5px 12px rgba(174,126,160,.35),
+    0 0 30px rgba(255,255,255,.7);
+}
+
+.subtitle {
+  font-family: 'Italianno', cursive;
+  color: #fff;
+  font-size: clamp(28px, 7vw, 46px);
+  margin-top: 0px;
+  text-shadow: 0 2px 8px rgba(157,125,150,.3);
+}
+
+.tag {
+  position: absolute;
+  z-index: 6;
+  padding: 7px 15px;
+  border-radius: 3px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(255,255,255,.3);
+}
+
+.tag1 {
+  top: 16%;
+  left: 9%;
+  background: rgba(232,161,197,.75);
+  transform: rotate(-8deg);
+}
+
+.tag2 {
+  top: 23%;
+  right: 9%;
+  background: rgba(153,190,125,.75);
+  transform: rotate(7deg);
+}
+
+.tag3 {
+  bottom: 29%;
+  left: 8%;
+  background: rgba(157,203,210,.8);
+  transform: rotate(6deg);
+}
+
+.tag4 {
+  bottom: 24%;
+  right: 8%;
+  background: rgba(238,169,202,.8);
+  transform: rotate(-7deg);
+}
+
+.tag5 {
+  top: 9%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(255,255,255,.45);
+  color: #ad8a9c;
+  font-size: 10px;
+}
+
+/* Decorative Chinese character */
+.love {
+  position: absolute;
+  z-index: 1;
+  right: -5%;
+  bottom: 4%;
+  font-family: 'STKaiti', 'KaiTi', serif;
+  font-size: clamp(190px, 45vw, 390px);
+  font-weight: 400;
+  line-height: 1;
+  color: rgba(255,255,255,.37);
+  text-shadow: 2px 5px 15px rgba(197,137,179,.2);
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+/* Image collage */
+.photo {
+  position: absolute;
+  z-index: 3;
+  padding: 5px;
+  background: rgba(255,255,255,.75);
+  box-shadow: 0 5px 20px rgba(126,133,111,.15);
+  transition: transform .5s ease;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo1 {
+  width: 27%;
+  height: 20%;
+  top: 9%;
+  left: -4%;
+  transform: rotate(-9deg);
+}
+
+.photo2 {
+  width: 25%;
+  height: 19%;
+  top: 12%;
+  right: -3%;
+  transform: rotate(8deg);
+}
+
+.photo3 {
+  width: 30%;
+  height: 21%;
+  bottom: 12%;
+  left: -5%;
+  transform: rotate(7deg);
+}
+
+.photo4 {
+  width: 27%;
+  height: 19%;
+  bottom: 12%;
+  right: -3%;
+  transform: rotate(-8deg);
+}
+
+.photo:hover {
+  transform: rotate(0deg) scale(1.04);
+}
+
+/* Enter button */
+.enter {
+  position: absolute;
+  z-index: 10;
+  bottom: 7%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 13px 43px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 30px;
+  background: linear-gradient(135deg, #efb1d0, #e994bd);
+  color: white;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 13px;
+  letter-spacing: 4px;
+  cursor: pointer;
+  box-shadow:
+    0 5px 18px rgba(215,140,180,.25),
+    inset 0 2px 5px rgba(255,255,255,.5);
+  transition: .3s;
+}
+
+.enter:active {
+  transform: translateX(-50%) scale(.95);
+}
+
+/* Welcome screen */
+.welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 25px;
+  background:
+    radial-gradient(ellipse at 20% 20%, #f8c9df, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, #c5e5d2, transparent 55%),
+    linear-gradient(135deg, #e7e6dc, #bce1e9);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s ease, visibility 1s;
+}
+
+.welcome h2 {
+  font-family: 'Bodoni Moda', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(35px, 9vw, 65px);
+  color: white;
+  text-shadow: 0 3px 15px rgba(160,120,150,.3);
+}
+
+.welcome p {
+  margin-top: 15px;
+  font-family: 'Italianno', cursive;
+  font-size: 35px;
+  color: #fff;
+}
+
+.welcome .back {
+  margin-top: 45px;
+  border: 1px solid white;
+  background: rgba(255,255,255,.25);
+  border-radius: 30px;
+  padding: 10px 30px;
+  color: white;
+  letter-spacing: 3px;
+  font-family: 'Quicksand', sans-serif;
+  cursor: pointer;
+}
+
+.cover.fade {
+  animation: fadeOut 1s forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.welcome.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .main {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  h1 {
+    font-size: clamp(48px, 12.2vw, 62px);
+    letter-spacing: -2px;
+  }
+
+  .tag {
+    font-size: 9px;
+    padding: 6px 10px;
+  }
+
+  .tag1 { top: 19%; left: 7%; }
+  .tag2 { top: 26%; right: 6%; }
+  .tag3 { bottom: 29%; left: 5%; }
+  .tag4 { bottom: 25%; right: 5%; }
+
+  .photo1 { width: 31%; height: 15%; top: 11%; }
+  .photo2 { width: 29%; height: 15%; top: 13%; }
+  .photo3 { width: 32%; height: 16%; bottom: 14%; }
+  .photo4 { width: 30%; height: 15%; bottom: 14%; }
+
+  .enter {
+    bottom: 6%;
+  }
+}
+
+@media (max-height: 650px) {
+  .main {
+    padding-top: 30px;
+    padding-bottom: 80px;
+  }
+
+  .photo1, .photo2 {
+    height: 13%;
+  }
+
+  .photo3, .photo4 {
+    height: 14%;
+  }
+
+  .enter {
+    bottom: 3%;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="cover" id="cover">
+
+  <div class="light"></div>
+
+  <!-- Image collage -->
+  <div class="photo photo1">
+    <img src="images/lotus.jpg" alt="Lotus">
+  </div>
+
+  <div class="photo photo2">
+    <img src="images/orchid.jpg" alt="Orchid">
+  </div>
+
+  <div class="photo photo3">
+    <img src="images/zen.jpg" alt="Zen">
+  </div>
+
+  <div class="photo photo4">
+    <img src="images/water.jpg" alt="Water">
+  </div>
+
+  <!-- Decorative labels -->
+  <span class="tag tag1">lotus flower</span>
+  <span class="tag tag2">orchid dream</span>
+  <span class="tag tag3">soft & strong</span>
+  <span class="tag tag4">relax · indulge</span>
+  <span class="tag tag5">A LITTLE WORLD OF MINE</span>
+
+  <!-- Decorative character -->
+  <div class="love">爱</div>
+
+  <!-- Title -->
+  <main class="main">
+    <div class="eyebrow">A PLACE TO BLOOM</div>
+    <h1>K-Generation</h1>
+    <div class="subtitle">Welcome to my little universe</div>
+  </main>
+
+  <!-- Enter -->
+  <button class="enter" onclick="enterRoom()">ENTER ♡</button>
+
+</section>
+
+<!-- Welcome -->
+<section class="welcome" id="welcome">
+  <h2>Welcome to my room</h2>
+  <p>Relax · Dream · Bloom</p>
+  <button class="back" onclick="goBack()">GO BACK</button>
+</section>
+
+<script>
+
+// Hide images automatically if they fail to load
+document.querySelectorAll('.photo img').forEach(img => {
+  img.addEventListener('error', () => {
+    img.parentElement.remove();
+  });
+});
+
+// Enter animation
+function enterRoom() {
+  document.getElementById('cover').classList.add('fade');
+
+  setTimeout(() => {
+    document.getElementById('welcome').classList.add('show');
+  }, 700);
+}
+
+// Return to cover
+function goBack() {
+  document.getElementById('welcome').classList.remove('show');
+  document.getElementById('cover').classList.remove('fade');
+}
+
+</script>
+
+</body>
+</html>
